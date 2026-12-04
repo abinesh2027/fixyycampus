@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ''
     openai_model: str = 'gpt-4o-mini'
     openai_transcription_model: str = 'whisper-1'
-    frontend_origins: str = 'http://localhost:5173'
+    frontend_origins: str = 'https://fixyycampus.netlify.app,http://localhost:5177,http://127.0.0.1:5177'
     upload_max_bytes: int = 10_485_760
     rate_limit_per_minute: int = 60
     student_email_domain: str = 'drsnsrcas.ac.in'
