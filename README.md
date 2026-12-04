@@ -2,6 +2,16 @@
 
 FixyyCampus is a campus maintenance reporting and triage application. Students submit a written report, optional image, or browser voice input; a server-side AI provider classifies and summarizes it, then the backend routes it to an active department and records a reviewable history. Staff and admins update progress; the AI cannot resolve a report.
 
+## Live demo
+
+- **Student and public site:** [https://fixyycampus.netlify.app](https://fixyycampus.netlify.app)
+- **Student sign-in:** [https://fixyycampus.netlify.app/login](https://fixyycampus.netlify.app/login)
+- **Worker sign-in:** [https://fixyycampus.netlify.app/worker/login](https://fixyycampus.netlify.app/worker/login)
+- **Admin sign-in:** [https://fixyycampus.netlify.app/admin/login](https://fixyycampus.netlify.app/admin/login)
+- **Backend API docs:** [https://fixyycampus-api.onrender.com/docs](https://fixyycampus-api.onrender.com/docs)
+
+The public app uses the hosted backend. Render's free service can take around 50 seconds to respond after it has been idle.
+
 ## Project abstract
 
 Campus maintenance issues such as damaged infrastructure, water leakage, electrical faults, and network problems are often reported through informal channels. This can delay responses, make it difficult to assign work to the right team, and leave students unsure about progress. FixyyCampus is a campus complaint management platform that brings issue reporting, assignment, and tracking into one workflow. Students can submit a description, photo, or voice note and follow updates until the issue is resolved. AI helps categorize and prioritize reports, while campus administrators review and assign them to verified staff. Workers can record progress, explain delays, and provide resolution details. QR codes can prefill a report location. The platform is designed to improve coordination and transparency while keeping final decisions with campus staff.
@@ -49,7 +59,7 @@ cp .env.example .env
 uvicorn app.main:app --reload --port 8003
 ```
 
-API docs: http://localhost:8003/docs. The Supabase service-role key is server-side only. Provide either `OPENAI_API_KEY` or `GEMINI_API_KEY` for real AI analysis; missing credentials return an explicit 503, never a fabricated result.
+API docs are available at `/docs` on the backend. For the hosted API, open the Backend API docs link above. The Supabase service-role key is server-side only. Provide either `OPENAI_API_KEY` or `GEMINI_API_KEY` for real AI analysis; missing credentials return an explicit 503, never a fabricated result.
 
 ### 3. Frontend
 
@@ -60,7 +70,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Visit http://localhost:5177. The local `.env.local` points to the backend on port 8003; `VITE_API_URL` can point at a deployed API. The frontend stores the access token returned by Supabase Auth and sends it as a bearer token. Voice notes use browser speech recognition when available, with a backend Gemini transcription fallback.
+Open the development URL printed by Vite. The local `.env.local` can point to a backend running on port 8003; `VITE_API_URL` can also point at the hosted API. The frontend stores the access token returned by Supabase Auth and sends it as a bearer token. Voice notes use browser speech recognition when available, with a backend Gemini transcription fallback.
 
 ## Implemented
 
