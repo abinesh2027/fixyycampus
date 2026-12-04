@@ -2,6 +2,36 @@
 
 FixyyCampus is a campus maintenance reporting and triage application. Students submit a written report, optional image, or browser voice input; a server-side AI provider classifies and summarizes it, then the backend routes it to an active department and records a reviewable history. Staff and admins update progress; the AI cannot resolve a report.
 
+## Project abstract
+
+Campus maintenance issues such as damaged infrastructure, water leakage, electrical faults, and network problems are often reported through informal channels. This can delay responses, make it difficult to assign work to the right team, and leave students unsure about progress. FixyyCampus is a campus complaint management platform that brings issue reporting, assignment, and tracking into one workflow. Students can submit a description, photo, or voice note and follow updates until the issue is resolved. AI helps categorize and prioritize reports, while campus administrators review and assign them to verified staff. Workers can record progress, explain delays, and provide resolution details. QR codes can prefill a report location. The platform is designed to improve coordination and transparency while keeping final decisions with campus staff.
+
+## Proposed solution
+
+FixyyCampus provides a shared web portal for students, administrators, and maintenance workers:
+
+1. Students sign in with their college email and report an issue with text, an optional photo or voice note, and its campus location.
+2. AI analyzes the report and suggests a category and priority. Administrators review reports and assign them to the appropriate verified worker or department.
+3. Workers update the issue status, add work notes, explain delays, and record completion details or repair proof.
+4. Students track the report and its updates, then confirm whether the repair solved the issue.
+5. QR codes at campus locations can prefill where an issue was found. Similar reports are surfaced for staff review to help reduce duplicate work.
+
+AI assists with triage; campus staff remain responsible for assignments and resolution decisions.
+
+## Technologies used
+
+- **Frontend:** React, TypeScript, Vite, HTML, and CSS.
+- **Backend:** Python and FastAPI, with REST API endpoints.
+- **Database and authentication:** Supabase PostgreSQL and Supabase Auth; Supabase Storage for private complaint images.
+- **AI and voice:** Gemini API for report analysis and transcription fallback; browser speech recognition is used when available.
+- **Hosting and source control:** Netlify for the frontend, Render for the backend, and GitHub for source control.
+
+## Hardware requirements
+
+- An internet-connected phone, tablet, or computer for students, workers, and administrators.
+- A phone camera for scanning QR codes and optionally attaching issue photos; a microphone is useful for voice reports.
+- No dedicated physical server is required. The frontend, backend, and database run on cloud services.
+
 ## Run locally
 
 ### 1. Supabase
