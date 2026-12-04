@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';test('landing page explains the CampusFix reporting workflow',async({page})=>{await page.goto('/');await expect(page.getByRole('heading',{name:/small issues/i})).toBeVisible();await expect(page.getByRole('link',{name:/report an issue/i})).toHaveAttribute('href','/login');await expect(page.getByText(/one clear path/i)).toBeVisible()});
